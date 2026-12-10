@@ -3,12 +3,12 @@
 // Replace this block with the catalog's copied code, then save and refresh the game.
 const GAME_ART = {
   floor: "assets/floor-wood-planks.png",
-  wall: "assets/wall-wood-workshop-brickwork.png",
-  npc: "assets/npc-knight.png",
-  portal: "assets/portal-rune-arch.png",
-  exit: "assets/exit-cottage-door.png",
-  savePoint: "assets/savepoint-memory-crystal.png",
-  submitPoint: "assets/submitpoint-quest-scroll.png"
+  wall: "assets/wall-space-station-pillars.png",
+  npc: "assets/npc-explorer.png",
+  portal: "assets/portal-neon-rift.png",
+  exit: "assets/exit-temple-door.png",
+  savePoint: "assets/savepoint-healing-fountain.png",
+  submitPoint: "assets/submitpoint-notice-board.png"
 };
 
 registerStudentPack({
