@@ -1,5 +1,17 @@
-// Cookie Machine Scramble student pack. Edit the named parts and platforms below to redesign the bakery.
-const cookieWorkshopPack = {
+{
+// GAME_ART - Choose your bakery art in asset-library.html.
+// Replace this block with the catalog's copied code, then save and refresh the game.
+const GAME_ART = {
+  floor: "assets/floor-wood-planks.png",
+  wall: "assets/wall-wood-workshop-brickwork.png",
+  npc: "assets/npc-knight.png",
+  portal: "assets/portal-rune-arch.png",
+  exit: "assets/exit-cottage-door.png",
+  savePoint: "assets/savepoint-memory-crystal.png",
+  submitPoint: "assets/submitpoint-quest-scroll.png"
+};
+
+registerStudentPack({
   schemaVersion: 1,
   manifest: {
     id: "cookie_workshop", name: "Cookie Machine Scramble", author: "myshiab0810-lab (design), class starter",
@@ -8,6 +20,7 @@ const cookieWorkshopPack = {
     levelId: "cookie_factory_floor", rewardId: "cookie_machine_repaired"
   },
   home: {
+    art: GAME_ART,
     tileSize: 32, width: 20, height: 12, spawnTile: { x: 5, y: 8 },
     interactables: [
       { type: "npc", id: "baker", name: "Baker", dialogueKey: "repair", tileX: 4, tileY: 3 },
@@ -53,7 +66,5 @@ const cookieWorkshopPack = {
     // The goal occupies the final pickup. Collecting the cutter wins immediately.
     goal: { x: 865, y: 526, width: 30, height: 34, requires: ["repair_machine"] }
   }
-};
-registerStudentPack(cookieWorkshopPack);
-
-
+});
+}
