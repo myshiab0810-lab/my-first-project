@@ -23,11 +23,11 @@ registerStudentPack({
     art: GAME_ART,
     tileSize: 32, width: 20, height: 12, spawnTile: { x: 5, y: 8 },
     interactables: [
-      { type: "npc", id: "baker", name: "Baker", dialogueKey: "repair", tileX: 4, tileY: 3 },
+      { type: "npc", id: "baker", name: "Baker", dialogueKey: "repair", tileX: 4, tileY: 3, "width": 50, "height": 50, },
       { type: "portal", id: "workshop", name: "Factory Floor", levelId: "cookie_factory_floor", tileX: 14, tileY: 4, width: 48, height: 48 },
-      { type: "savePoint", id: "recipe_book", name: "Recipe Book", tileX: 11, tileY: 8 },
-      { type: "submitPoint", id: "order_ticket", name: "Order Ticket", tileX: 15, tileY: 8 },
-      { type: "exit", id: "bakery_exit", name: "Bakery Exit", tileX: 3, tileY: 9, width: 64, height: 32 }
+      { type: "savePoint", id: "recipe_book", name: "Recipe Book", tileX: 11, tileY: 8, "width": 50, "height": 50,  },
+      { type: "submitPoint", id: "order_ticket", name: "Order Ticket", tileX: 15, tileY: 8, "width": 50, "height": 50,  },
+      { type: "exit", id: "bakery_exit", name: "Bakery Exit", tileX: 3, tileY: 9, width: 64, height: 3, "width": 50, "height": 50,  }
     ]
   },
   dialogue: {
