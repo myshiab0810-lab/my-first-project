@@ -1,0 +1,18 @@
+{
+  "id": "cookie_workshop",
+  "name": "Cookie Machine Scramble",
+  "author": "myshiab0810-lab (design), class starter",
+  "description": "Find the five missing pieces of the bakery's cookie machine.",
+  "iconColor": "orange",
+  "position": {
+    "x": 736,
+    "y": 448
+  },
+  "width": 32,
+  "height": 32,
+  "levelId": "cookie_factory_floor",
+  "rewardId": "cookie_machine_repaired",
+  "locked": false,
+  "platformerLevelId": "cookie_factory_floor"
+}
+
