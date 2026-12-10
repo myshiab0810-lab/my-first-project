@@ -104,6 +104,20 @@ function buildInteractablesFromConfig(homeConfig, manifest) {
 function createHomeScene(pack) {
   const manifest = pack.manifest;
   const sceneName = "home_" + manifest.id;
+  const images = {};
+  for (const [role, path] of Object.entries(pack.home?.art || {})) {
+    if (!path) continue;
+    const image = new Image();
+    image.src = path;
+    images[role] = image;
+  }
+
+  function drawHomeArt(ctx, role, x, y, width, height) {
+    const image = images[role];
+    if (!image || !image.complete || !image.naturalWidth) return false;
+    ctx.drawImage(image, x, y, width, height);
+    return true;
+  }
 
   return {
     name: sceneName,
@@ -253,7 +267,10 @@ function createHomeScene(pack) {
           const color = getTileColor(tileId);
           if (!color) continue;
           ctx.fillStyle = color;
-          ctx.fillRect(ox + x * tileSize, oy + y * tileSize, tileSize, tileSize);
+          const role = tileId === 6 ? "wall" : "floor";
+          if (!drawHomeArt(ctx, role, ox + x * tileSize, oy + y * tileSize, tileSize, tileSize)) {
+            ctx.fillRect(ox + x * tileSize, oy + y * tileSize, tileSize, tileSize);
+          }
         }
       }
 
@@ -266,7 +283,9 @@ function createHomeScene(pack) {
         else if (item.type === INTERACTABLE_TYPES.SAVE_POINT) color = "#2ecc71";
         else if (item.type === INTERACTABLE_TYPES.SUBMIT_POINT) color = "#1abc9c";
         ctx.fillStyle = color;
-        ctx.fillRect(ox + item.x, oy + item.y, item.width, item.height);
+        if (!drawHomeArt(ctx, item.type, ox + item.x, oy + item.y, item.width, item.height)) {
+          ctx.fillRect(ox + item.x, oy + item.y, item.width, item.height);
+        }
       }
 
       const px = ox + this.player.x;
